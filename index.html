@@ -5,11 +5,12 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
         <meta name="author" content="Rick C">
-        <link href="../css/style.css" rel="stylesheet" type="text/css">
     </head>
     <body>
         <!-- Results HTML-->
-         <p id="result"></p> 
+         <p id="userChoice"></p>
+         <p id="computerChoice"></p> 
+         <p id="result"></p>
         
          <script>
             let name = prompt('Welcome to Bear Hunter Ninja! Please enter your name to get started:'); // Welcome player
@@ -18,11 +19,54 @@
             alert('Hi ' + name + ' Let\'s Play!!'); // Greet message popup
 
             let userC = prompt('Who are you: Bear, Ninja, or Hunter?'); // Character prompt
-            const computerC = "Bear";
-            let resultM = (`${name}, You picked ${userC}! \n The Computer picked ${computerC}!`); // Make result message
-            console.log(resultM); // Log choice
-            document.getElementById("result").innerHTML = (resultM); // Update HTML with user's choice
-         </script>
+            const computerC = "Bear"; // Computers choice, hardcoded as Bear
 
+            console.log(`${name}, You chose ${userC}! \nThe Computer chose ${computerC}!`); // Log choice
+
+            document.getElementById("userChoice").innerHTML = (`${name}, You chose ${userC}!`); // Update HTML with user's choice
+            document.getElementById("computerChoice").innerHTML = (`The Computer chose ${computerC}!`); // Update HTML with computer's choice
+
+            let result;
+            
+            if (userC == computerC) // Check to see if tie
+            {
+                result = "Its a tie!";
+            }
+            else // If not then compare results
+            {
+                switch (userC) {
+                    case "Bear":
+                        if (computerC == "Hunter") {
+                            result = "The computer wins!!"
+                        }
+                        else {
+                            result = "You win!!"
+                        }
+                        break;
+
+                    case "Ninja":
+                        if (computerC == "Bear") {
+                            result = "The computer wins!!"
+                        }
+                        else {
+                            result = "You win!!"
+                        }
+                        break;
+
+                    case "Hunter":
+                        if (computerC == "Ninja") {
+                            result = "The computer wins!!"
+                        }
+                        else {
+                            result = "You win!!"
+                        }
+                        break;
+                }
+            }
+
+            console.log(result);
+            document.getElementById("result").innerHTML = (result);
+
+         </script>
     </body>
 </html>
